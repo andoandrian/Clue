@@ -1,0 +1,31 @@
+CLUE — Version 1.1
+
+Clue conserve des indices personnels, pas des mots de passe.
+
+INSTALLATION SUR IPHONE
+1. Décompressez l’archive Clue-1.1.zip.
+2. Hébergez son contenu sur votre propre site statique HTTPS (par exemple, un nouveau projet Netlify Drop). Le dossier envoyé doit contenir index.html à sa racine. Ne remplacez pas Nest ou Bloom.
+3. Ouvrez l’adresse HTTPS de Clue dans Safari. Utilisez le bouton Partager > Sur l’écran d’accueil.
+4. Ouvrez Clue depuis son icône et créez votre coffre. Utilisez une phrase secrète longue et unique, à retenir séparément.
+5. Testez le fonctionnement avec un indice fictif, quittez l’application et vérifiez que le coffre demande bien la phrase. Exportez et conservez une première sauvegarde.
+
+FONCTIONS
+• Accueil, Répertoire, Paramètres.
+• Niveaux 1 (courant), 2 (confidentiel), 3 (sensible) ; catégories, recherche et favoris.
+• Ajouter, modifier, supprimer des fiches : service, niveau, catégorie, repère d’identifiant, indice, notes, double authentification, date.
+• Verrouillage au passage en arrière-plan et après 3 minutes d’inactivité.
+• Changement de phrase secrète ; sauvegarde chiffrée.
+• Version prévue pour fonctionner hors connexion après son premier chargement HTTPS et mise en cache complète.
+
+DONNÉES ET SAUVEGARDE
+Le coffre est chiffré avant son stockage local (AES-GCM 256 bits avec un nonce aléatoire par écriture, clé dérivée par PBKDF2-SHA256 à 600 000 itérations et sel aléatoire). La phrase secrète n’est pas stockée par Clue. Les données ne sont pas synchronisées et ne sont pas envoyées par le code de Clue.
+Exportez régulièrement une sauvegarde depuis Paramètres. Conservez-la dans un endroit sûr. Le fichier demeure chiffré ; il nécessite la phrase d’origine.
+Pour restaurer, utilisez Clue sans coffre existant, puis « Restaurer une sauvegarde ». Si un coffre est déjà présent, exportez et conservez sa sauvegarde AVANT de l’effacer via l’écran verrouillé. Restaurer importe un coffre entier, sans fusion. Il n’est pas nécessaire d’effacer le coffre pour le mettre à jour sur le même site.
+Si vous perdez votre phrase, il n’y a pas de récupération ou de réinitialisation sans supprimer les données. Une suppression des données du site, un changement d’adresse ou une réinstallation peut entraîner une perte locale : gardez vos sauvegardes.
+
+LIMITES
+Application personnelle expérimentale, sans audit de sécurité indépendant ; pas un gestionnaire de mots de passe certifié. Ne saisissez pas de mots de passe complets, PIN, codes bancaires, codes de récupération, ou indices permettant de les déduire. Les trois niveaux sont un classement, pas trois mots de passe à partager entre services.
+Ne déployez que sur un hébergement et un compte que vous contrôlez. Une personne qui peut modifier le site peut modifier le code de l’application. Les données sont lisibles pendant une session déverrouillée ; un appareil compromis peut les exposer.
+Aucune synchronisation, biométrie ou récupération automatique. Le mode hors ligne et l’installation sur Safari/iPhone nécessitent une vérification sur l’appareil. Le chiffrement et la logique principale ont été vérifiés en environnement JavaScript, mais les interactions complètes n’ont pas été validées sur un vrai navigateur dans cet environnement.
+
+Le fichier _headers configure des protections HTTP pour Netlify ; sur d’autres hébergements, reproduisez ces en-têtes.
